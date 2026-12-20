@@ -139,7 +139,7 @@ details ul{margin:6px 0 0;padding-left:18px;font-size:15px}
 {
 const DAYS=['mon','tue','wed','thu','fri','sat','sun'];
 const DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-const PREP={name:'Daily prep, 8 min',rx:['','','',''],list:['Shin box 2x5/side','Copenhagen side plank 2x20s/side','Side-lying adductor raise 2x10','DNS star 2x5 breaths','Bird dog 2x6/side','Cat-camel 2x8, slow, pain-free range only']};
+const PREP={name:'Daily prep and core primer, 10 min',rx:['','','',''],list:['Shin box 2x5/side','Copenhagen side plank 2x20s/side','Side-lying adductor raise 2x10','DNS star 2x5 breaths','Bird dog 2x6/side','Cat-camel 2x8, slow, pain-free range only','Core primer: front plank 30s, dead bug 6/side, side plank 20s/side']};
 const W=(a,b,c,d)=>[a,b,c,d];
 // kinds: check (one tick), sets (dots), lift (logged top set + back-off)
 const PROG={
@@ -155,7 +155,7 @@ mon:{title:'Lower power and strength',type:'High day',parts:[{h:'Session',items:
 {id:'pallof',name:'E2. Pallof press',rx:W('3x8/side','3x10/side','3x12/side','2x8/side'),sets:W(3,3,3,2),acc:1},
 {id:'bike',name:'F. Bike erg, Zone 2',rx:W('20 min','25 min','30 min','20 min')}]},
 {h:'Core',items:[
-{id:'rkc',name:'RKC plank, max tension',rx:W('3x20s','3x25s','3x30s','2x20s'),sets:W(3,3,3,2),core:1},
+{id:'rkc',name:'Weighted plank, plate on upper back',hint:'Loaded core day. Hips level, ribs down. Drop the plate if your low back sags.',rx:W('3x20s, 25 lb','3x25s, 25 to 45 lb','3x30s, 45 lb','2x20s, 25 lb'),sets:W(3,3,3,2),core:1},
 {id:'hlr',name:'Hanging leg raise, straight legs to 90 degrees',rx:W('3x6','3x8','3x10','2x6'),sets:W(3,3,3,2),core:1}]}]},
 tue:{title:'Upper strength and easy run',type:'Low day',parts:[{h:'Session',items:[
 {id:'prep',...PREP},
@@ -197,6 +197,7 @@ thu:{title:'Upper volume and easy engine',type:'Low day',parts:[{h:'Session',ite
 {id:'bext',name:'D2. 45-degree back extension, to neutral only',rx:W('3x10, 2 s hold at top','3x10, 2 s hold at top','3x12, 2 s hold at top','2x10'),sets:W(3,3,3,2),acc:1,hint:'Hinge at the hips. Stop when your body forms a straight line. Never extend past it.'},
 {id:'curl',name:'E. Barbell curl',hint:'Glutes squeezed. No leaning back to finish reps.',rx:W('3x10 @70%','3x10 @80%','3x8 @80%, heavier than Week 2','2x10 @60%'),sets:W(3,3,3,2),acc:1}]},
 {h:'Core',items:[
+{id:'okc',name:'Offset KB rack carry, one bell in the front rack',hint:'Loaded core day. Stay tall, do not lean away from the bell.',rx:W('3x30 m/side','3x30 m/side','3x40 m/side','2x30 m/side'),sets:W(3,3,3,2),core:1},
 {id:'llp',name:'Long-lever plank, elbows ahead of shoulders',rx:W('3x20s','3x25s','3x30s','2x20s'),sets:W(3,3,3,2),core:1},
 {id:'lll',name:'Dead bug, low back pinned',rx:W('3x6/side','3x8/side','3x10/side','2x6/side'),sets:W(3,3,3,2),core:1}]}]},
 fri:{title:'Speed and repeat power',type:'High day, short',parts:[{h:'Session',items:[
@@ -210,8 +211,10 @@ fri:{title:'Speed and repeat power',type:'High day, short',parts:[{h:'Session',i
 {id:'df',name:'Stir the pot, stability ball',rx:W('3x5/direction','3x6/direction','3x8/direction','2x5/direction'),sets:W(3,3,3,2),core:1,hint:'Forearms on the ball, plank position, small circles. Hips do not sag.'},
 {id:'bd',name:'Bird dog with 3 s hold',rx:W('2x6/side','2x6/side','2x8/side','2x6/side'),sets:W(2,2,2,2),core:1}]}]},
 sat:{title:'Long run',type:'Long day',parts:[{h:'Session',items:[
+{id:'prime',name:'Core primer, bodyweight',rx:W('Front plank 30s, side plank 20s/side, dead bug 6/side, bird dog 6/side','Front plank 30s, side plank 20s/side, dead bug 6/side, bird dog 6/side','Front plank 30s, side plank 20s/side, dead bug 6/side, bird dog 6/side','Front plank 30s, side plank 20s/side, dead bug 6/side, bird dog 6/side')},
 {id:'long',name:'Run',rx:W('60 min at Zone 2. Cap it at 45 min if you run under about 15 miles a week right now','70 min at Zone 2','80 min, Zone 2 with the last 10 min at Zone 3','Warm up 10 min plus 4 strides, then a 2-mile time trial, all-out, then 20 min easy'),tlog:W(0,0,0,1)}]}]},
 sun:{title:'Off',type:'Rest day',parts:[{h:'Recovery',items:[
+{id:'prime',name:'Core primer, bodyweight',rx:W('Front plank 30s, side plank 20s/side, dead bug 6/side, bird dog 6/side','Front plank 30s, side plank 20s/side, dead bug 6/side, bird dog 6/side','Front plank 30s, side plank 20s/side, dead bug 6/side, bird dog 6/side','Front plank 30s, side plank 20s/side, dead bug 6/side, bird dog 6/side')},
 {id:'walk',name:'Walk',rx:W('30 to 60 min','30 to 60 min','30 to 60 min','30 to 60 min')},
 {id:'mob',name:'Mobility',rx:W('15 min','15 min','15 min','15 min')}]}]}
 };
