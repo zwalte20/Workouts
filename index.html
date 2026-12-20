@@ -139,19 +139,19 @@ details ul{margin:6px 0 0;padding-left:18px;font-size:15px}
 {
 const DAYS=['mon','tue','wed','thu','fri','sat','sun'];
 const DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-const PREP={name:'Daily prep, 8 min',rx:['','','',''],list:['Shin box 2x5/side','Copenhagen side plank 2x20s/side','Side-lying adductor raise 2x10','DNS star 2x5 breaths','Bird dog 2x6/side']};
+const PREP={name:'Daily prep, 8 min',rx:['','','',''],list:['Shin box 2x5/side','Copenhagen side plank 2x20s/side','Side-lying adductor raise 2x10','DNS star 2x5 breaths','Bird dog 2x6/side','Cat-camel 2x8, slow, pain-free range only']};
 const W=(a,b,c,d)=>[a,b,c,d];
 // kinds: check (one tick), sets (dots), lift (logged top set + back-off)
 const PROG={
 mon:{title:'Lower power and strength',type:'High day',parts:[{h:'Session',items:[
 {id:'warm',name:'Warm-up',rx:W('Ski erg 10 min, Zone 1 into Zone 2','Ski erg 10 min, Zone 1 into Zone 2','Ski erg 10 min, Zone 1 into Zone 2','Ski erg 10 min, Zone 1 into Zone 2')},
 {id:'prep',...PREP},
-{id:'box',name:'A. Max box jump',rx:W('4x2, step down','4x2, step down','5x2, step down','3x2, step down'),sets:W(4,4,5,3)},
-{id:'clean',name:'B. Power clean from floor',rx:W('5x3 @70%','5x3 @80%','6x2 @80-90%','3x3 @60%'),sets:W(5,5,6,3),main:1,wlog:1,hint:'Flat back, push the floor away, bar close.'},
-{id:'squat',name:'C. Back squat',lift:'squat',main:1,reps:W(3,3,2,0),eff:W(80,80,90,0),bo:W([3,5,.85],[3,5,.85],[3,3,.90],[3,5,.75])},
-{id:'rfess',name:'D1. Rear-foot elevated split squat',rx:W('3x8/side @70%','3x8/side @80%','3x6/side @80%, heavier than Week 2','2x8/side @60%'),sets:W(3,3,3,2),acc:1},
+{id:'box',name:'A. Max box jump',rx:W('4x2, step down','4x2, step down','5x2, step down','3x2, step down'),sets:W(4,4,5,3),hint:'Always step down rather than jumping down.'},
+{id:'clean',name:'B. Power clean from blocks',rx:W('5x3 @70%','5x3 @80%','6x2 @80-85%','3x3 @60%'),sets:W(5,5,6,3),main:1,wlog:1,hint:'Bar starts on blocks at or just above the knee, so the low back never pulls from the floor. Catch high, ribs down, no layback at the top.'},
+{id:'squat',name:'C. Safety bar box squat (belt squat if available)',lift:'squat',main:1,hint:'Box at parallel. Sit back to touch, no bounce, no tailbone tuck. A belt squat takes the spine out completely, so use one if your gym has it.',reps:W(3,3,3,0),eff:W(80,80,85,0),bo:W([3,5,.85],[3,5,.85],[3,3,.90],[3,5,.75])},
+{id:'rfess',name:'D1. Split squat, both feet on the floor, DBs at sides',rx:W('3x8/side @70%','3x8/side @70%','3x8/side @80%','2x8/side @60%'),sets:W(3,3,3,2),acc:1,hint:'Hold a rack with one hand if you need it. Hips square, short range before deep range.'},
 {id:'cop',name:'D2. Copenhagen plank',rx:W('3x20s/side','3x25s/side','3x30s/side','2x20s/side'),sets:W(3,3,3,2),acc:1},
-{id:'kbdl',name:'E1. Double KB deadlift',rx:W('3x8 @70%','3x8 @80%','3x6 @80%, heavier than Week 2','2x8 @60%'),sets:W(3,3,3,2),acc:1,wlog:1},
+{id:'kbdl',name:'E1. Double KB deadlift from plates',rx:W('3x8 @70%','3x8 @70%','3x8 @80%','2x8 @60%'),sets:W(3,3,3,2),acc:1,wlog:1,hint:'Bells on 2 to 4 inch plates so they start at mid-shin. Hinge, flat back. Stop the set when your back starts to round.'},
 {id:'pallof',name:'E2. Pallof press',rx:W('3x8/side','3x10/side','3x12/side','2x8/side'),sets:W(3,3,3,2),acc:1},
 {id:'bike',name:'F. Bike erg, Zone 2',rx:W('20 min','25 min','30 min','20 min')}]},
 {h:'Core',items:[
@@ -159,13 +159,13 @@ mon:{title:'Lower power and strength',type:'High day',parts:[{h:'Session',items:
 {id:'hlr',name:'Hanging leg raise, straight legs to 90 degrees',rx:W('3x6','3x8','3x10','2x6'),sets:W(3,3,3,2),core:1}]}]},
 tue:{title:'Upper strength and easy run',type:'Low day',parts:[{h:'Session',items:[
 {id:'prep',...PREP},
-{id:'slam',name:'A. Med ball slam',rx:W('4x5, hips and lats, neutral spine','4x5','5x5','3x5'),sets:W(4,4,5,3)},
-{id:'toss',name:'B. Med ball rotational scoop toss',rx:W('4x4/side','4x4/side','5x4/side','3x4/side'),sets:W(4,4,5,3)},
-{id:'bench',name:'C1. Bench press',lift:'bench',main:1,reps:W(5,4,3,0),eff:W(80,80,90,0),bo:W([3,5,.90],[3,4,.90],[3,3,.90],[3,5,.75])},
+{id:'slam',name:'A. Med ball slam, short range',rx:W('4x5','4x5','5x5','3x5'),sets:W(4,4,5,3),hint:'Start with the ball at your forehead, not overhead. Do not arch to reach. Drive it down with your lats and a hip hinge, not by curling your spine.'},
+{id:'toss',name:'B. Med ball rotational scoop toss',rx:W('4x4/side','4x4/side','5x4/side','3x4/side'),sets:W(4,4,5,3),hint:'Turn from the hips and pivot the back foot. The low back stays quiet.'},
+{id:'bench',name:'C1. Bench press',lift:'bench',main:1,hint:'Feet flat, small arch. A big powerlifting arch is loaded lumbar extension, the worst position for a pars fracture.',reps:W(5,4,3,0),eff:W(80,80,90,0),bo:W([3,5,.90],[3,4,.90],[3,3,.90],[3,5,.75])},
 {id:'wpu',name:'C2. Weighted pull-up',rx:W('4x5 @80%','4x5 @80%, more load than Week 1','5x3 @90%','3x5 @60%, bodyweight'),sets:W(4,4,5,3),main:1,wlog:1,unit:'lb added'},
 {id:'land',name:'D1. Half-kneeling landmine press',rx:W('3x6/side @70%','3x6/side @80%','3x8/side @80%','2x6/side @60%'),sets:W(3,3,3,2),acc:1},
 {id:'row',name:'D2. Chest-supported row',rx:W('3x10 @70%','3x10 @80%','3x8 @80%, heavier than Week 2','2x10 @60%'),sets:W(3,3,3,2),acc:1},
-{id:'dbp',name:'E1. Seated DB press',rx:W('3x8 @80%','3x8 @80%','3x6 @80%, heavier than Week 2','2x8 @60%'),sets:W(3,3,3,2),acc:1},
+{id:'dbp',name:'E1. Seated DB press, back supported',hint:'Bench at 80 degrees, back flat on the pad, ribs down. If you have to arch to finish a rep, the weight is too heavy.',rx:W('3x8 @80%','3x8 @80%','3x6 @80%, heavier than Week 2','2x8 @60%'),sets:W(3,3,3,2),acc:1},
 {id:'neck',name:'E2. Neck harness',rx:W('3x15','3x15','3x20','2x15'),sets:W(3,3,3,2),acc:1},
 {id:'farm',name:'F. Heavy farmer carry',rx:W('4x40 m','4x40 m','5x40 m','3x40 m'),sets:W(4,4,5,3)},
 {id:'run',name:'G. Run, Zone 2',rx:W('30 min','35 min','40 min','30 min'),hint:'Nasal breathing the whole way.'}]},
@@ -178,11 +178,11 @@ wed:{title:'Engine AM, strength PM',type:'High day, two sessions',parts:[{h:'AM:
 {id:'cool',name:'Cool-down',rx:W('10 min easy','10 min easy','10 min easy','')}]},
 {h:'PM: strength, 6+ hours later',items:[
 {id:'prep2',...PREP},
-{id:'trap',name:'A. Trap bar deadlift, high handles',lift:'trap',main:1,reps:W(3,3,1,0),eff:W(80,80,85,0),bo:W([2,3,.90],[2,3,.90],[2,3,.85],[3,3,.70]),hint:'3 broad jumps after each work set.'},
-{id:'cplx',name:'B. Barbell complex',rx:W('4x4 @70%, 2 min rest','5x4 @80%, 10 lb over Week 1','5x4 @80%, 10 lb over Week 2, 90 s rest','3x4 @60%, Week 1 weight'),sets:W(4,5,5,3),main:1,wlog:1,hint:'One rep: hang power clean, front squat, push press, reverse lunge each leg. Start around 85 to 105 lb.'},
+{id:'trap',name:'A. Trap bar deadlift, high handles',lift:'trap',main:1,reps:W(3,3,3,0),eff:W(80,80,85,0),bo:W([2,3,.90],[2,3,.90],[2,3,.90],[3,3,.70]),hint:'High handles, and set the bar on plates if you still round at the bottom. No singles. Then 3 broad jumps after each work set, landing soft.'},
+{id:'cplx',name:'B. Barbell complex',rx:W('4x4 @70%, 2 min rest','5x4 @80%, 10 lb over Week 1','5x4 @80%, 10 lb over Week 2, 90 s rest','3x4 @60%, Week 1 weight'),sets:W(4,5,5,3),main:1,wlog:1,hint:'One rep: hang power clean, front squat, reverse lunge each leg. Push press removed: overhead drive with an arch loads the pars. Start around 85 to 105 lb.'},
 {id:'bag',name:'C1. Sandbag bear-hug carry',rx:W('4x30 m','4x30 m','5x30 m','3x30 m'),sets:W(4,4,5,3)},
 {id:'rope',name:'C2. Rope climb or towel pull-up',rx:W('4x3','4x4','4x5','3x3'),sets:W(4,4,4,3)},
-{id:'rh',name:'D. Reverse hyper',rx:W('3x12 @70%','3x12 @80%','3x15 @80%','2x12 @60%'),sets:W(3,3,3,2),acc:1}]},
+{id:'rh',name:'D. Reverse hyper, to neutral only',rx:W('3x12 @70%','3x12 @70%','3x15 @80%','2x12 @60%'),sets:W(3,3,3,2),acc:1,hint:'Legs stop level with the body. No swinging past neutral, no momentum.'}]},
 {h:'Core',items:[
 {id:'saw',name:'Body saw on sliders',rx:W('3x8','3x10','3x12','2x8'),sets:W(3,3,3,2),core:1},
 {id:'suit',name:'Suitcase carry',rx:W('3x30 m/side','3x30 m/side','3x40 m/side','2x30 m/side'),sets:W(3,3,3,2),core:1}]}]},
@@ -191,31 +191,31 @@ thu:{title:'Upper volume and easy engine',type:'Low day',parts:[{h:'Session',ite
 {id:'erg',name:'A. Ski erg or bike erg, Zone 2',rx:W('30 min','30 min','35 min','20 min')},
 {id:'inc',name:'B1. Incline DB press',rx:W('4x8 @80%','4x8 @80%','4x6 @80%, heavier than Week 2','2x8 @60%'),sets:W(4,4,4,2),acc:1},
 {id:'pu',name:'B2. Pull-up',rx:W('4 sets @80%, about 2 reps short of max','4 sets @80%, about 2 reps short of max','4 sets @90%, about 1 rep short of max','2 sets @70%, about 3 reps short of max'),sets:W(4,4,4,2)},
-{id:'slrdl',name:'C1. Single-leg KB RDL',rx:W('3x8/side @70%','3x8/side @70%','3x8/side @80%','2x8/side @60%'),sets:W(3,3,3,2),acc:1},
+{id:'slrdl',name:'C1. Kickstand KB RDL',hint:'Back foot stays down on its toes for balance, about 80% of the weight on the front leg. Less pelvic twist than a true single-leg RDL.',rx:W('3x8/side @70%','3x8/side @70%','3x8/side @80%','2x8/side @60%'),sets:W(3,3,3,2),acc:1},
 {id:'dip',name:'C2. Ring dip',rx:W('3x10 @70%','3x10 @80%','3x12 @80%','2x8 @60%'),sets:W(3,3,3,2),acc:1},
 {id:'nord',name:'D1. Nordic hamstring curl',rx:W('3x4','3x5','3x6','2x4'),sets:W(3,3,3,2),acc:1},
-{id:'bext',name:'D2. 45-degree back extension, hinge at the hips',rx:W('3x12 @70%','3x12 @80%','3x15 @80%','2x12 @60%'),sets:W(3,3,3,2),acc:1},
-{id:'curl',name:'E. Barbell curl',rx:W('3x10 @70%','3x10 @80%','3x8 @80%, heavier than Week 2','2x10 @60%'),sets:W(3,3,3,2),acc:1}]},
+{id:'bext',name:'D2. 45-degree back extension, to neutral only',rx:W('3x10, 2 s hold at top','3x10, 2 s hold at top','3x12, 2 s hold at top','2x10'),sets:W(3,3,3,2),acc:1,hint:'Hinge at the hips. Stop when your body forms a straight line. Never extend past it.'},
+{id:'curl',name:'E. Barbell curl',hint:'Glutes squeezed. No leaning back to finish reps.',rx:W('3x10 @70%','3x10 @80%','3x8 @80%, heavier than Week 2','2x10 @60%'),sets:W(3,3,3,2),acc:1}]},
 {h:'Core',items:[
 {id:'llp',name:'Long-lever plank, elbows ahead of shoulders',rx:W('3x20s','3x25s','3x30s','2x20s'),sets:W(3,3,3,2),core:1},
-{id:'lll',name:'Lying leg lowers, low back pinned',rx:W('3x8','3x10','3x12','2x8'),sets:W(3,3,3,2),core:1}]}]},
+{id:'lll',name:'Dead bug, low back pinned',rx:W('3x6/side','3x8/side','3x10/side','2x6/side'),sets:W(3,3,3,2),core:1}]}]},
 fri:{title:'Speed and repeat power',type:'High day, short',parts:[{h:'Session',items:[
 {id:'prep',...PREP},
 {id:'drill',name:'A. Sprint drills, A-skips and wall drills',rx:W('8 min','8 min','8 min','8 min')},
 {id:'spr',name:'B. Sprint 40 m @95%',rx:W('6 reps, walk back plus 60 s','8 reps, walk back plus 60 s','8 reps, then 2 flying 30 m','4 reps, walk back plus 60 s'),sets:W(6,8,10,4)},
 {id:'bks',name:'C. Bike erg, 10 s all-out and 50 s easy',rx:W('8 rounds','10 rounds','12 rounds','6 rounds'),sets:W(8,10,12,6),acc:1},
-{id:'kbs',name:'D. KB swing EMOM, 10 heavy reps, hip hinge only',rx:W('8 min','10 min','10 min','6 min'),wlog:1,unit:'lb KB'}]},
+{id:'kbs',name:'D. KB swing EMOM, 10 reps, hip hinge only',hint:'Finish tall with glutes locked. No leaning back at the top. Moderate bell, crisp reps.',rx:W('8 min','10 min','10 min','6 min'),wlog:1,unit:'lb KB'}]},
 {h:'Core',items:[
 {id:'hol',name:'Hollow hold',rx:W('3x20s','3x30s','3x40s','2x20s'),sets:W(3,3,3,2),core:1},
-{id:'df',name:'Dragon flag negatives',rx:W('3x3','3x4','3x5','2x3'),sets:W(3,3,3,2),core:1,hint:'Swap for lying leg lowers if your low back lifts.'},
+{id:'df',name:'Stir the pot, stability ball',rx:W('3x5/direction','3x6/direction','3x8/direction','2x5/direction'),sets:W(3,3,3,2),core:1,hint:'Forearms on the ball, plank position, small circles. Hips do not sag.'},
 {id:'bd',name:'Bird dog with 3 s hold',rx:W('2x6/side','2x6/side','2x8/side','2x6/side'),sets:W(2,2,2,2),core:1}]}]},
 sat:{title:'Long run',type:'Long day',parts:[{h:'Session',items:[
-{id:'long',name:'Run',rx:W('60 min at Zone 2. Cap it at 45 min if you run under about 15 miles a week right now','70 min at Zone 2, or a 60-min ruck at 35 to 45 lb on trails if your back tolerates it','80 min, Zone 2 with the last 10 min at Zone 3','Warm up 10 min plus 4 strides, then a 2-mile time trial, all-out, then 20 min easy'),tlog:W(0,0,0,1)}]}]},
+{id:'long',name:'Run',rx:W('60 min at Zone 2. Cap it at 45 min if you run under about 15 miles a week right now','70 min at Zone 2','80 min, Zone 2 with the last 10 min at Zone 3','Warm up 10 min plus 4 strides, then a 2-mile time trial, all-out, then 20 min easy'),tlog:W(0,0,0,1)}]}]},
 sun:{title:'Off',type:'Rest day',parts:[{h:'Recovery',items:[
 {id:'walk',name:'Walk',rx:W('30 to 60 min','30 to 60 min','30 to 60 min','30 to 60 min')},
 {id:'mob',name:'Mobility',rx:W('15 min','15 min','15 min','15 min')}]}]}
 };
-const LIFTNAME={squat:'Back squat',bench:'Bench press',trap:'Trap bar deadlift'};
+const LIFTNAME={squat:'Safety bar box squat',bench:'Bench press',trap:'Trap bar deadlift'};
 
 // ---------- state ----------
 const LS='mc3-block1-v1';
